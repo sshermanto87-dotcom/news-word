@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NEWS WORD</title>
+<style>
+  :root{
+    --blue:#003d7a;
+    --red:#d93b27;
+    --bg:#f5f7fa;
+    --card:#ffffff;
+    --muted:#6b6f76;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg,#f7f8fa 0%, #eef2f6 100%);
+    color:#111;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* NAVBAR */
+  .navbar{
+    position:sticky;
+    top:0;
+    z-index:999;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    justify-content:space-between;
+    padding:12px 28px;
+    background: linear-gradient(90deg,var(--blue), var(--red));
+    color:white;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.12);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand img{
+    height:54px;
+    width:auto;
+    border-radius:8px;
+    background:rgba(255,255,255,0.06);
+    padding:6px;
+  }
+  .brand h1{
+    margin:0;
+    font-size:20px;
+    letter-spacing:1px;
+    font-weight:700;
+    color:white;
+  }
+
+  .navlinks{
+    display:flex;
+    gap:18px;
+    align-items:center;
+  }
+  .navlinks a{
+    color:rgba(255,255,255,0.95);
+    text-decoration:none;
+    font-weight:600;
+    padding:6px 10px;
+  }
+  .navlinks a:hover{
+    background:rgba(255,255,255,0.06);
+    border-radius:8px;
+  }
+
+  .searchbar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .searchbar input{
+    padding:8px 14px;
+    border-radius:20px;
+    border: none;
+    width:260px;
+    outline:none;
+  }
+  .searchbar button{
+    padding:8px 12px;
+    border-radius:10px;
+    border:none;
+    font-weight:700;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    cursor:pointer;
+  }
+
+  /* LAYOUT */
+  .wrap{
+    max-width:1150px;
+    margin:30px auto;
+    padding:0 18px;
+    display:grid;
+    grid-template-columns: 1fr 340px;
+    gap:26px;
+  }
+
+  /* ARTICLE CARD */
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    padding:18px;
+    box-shadow: 0 8px 24px rgba(10,20,40,0.06);
+    border-left:6px solid var(--red);
+    overflow:hidden;
+  }
+  .article-head{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .article-thumb{
+    min-width:180px;
+    height:120px;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--blue),var(--red));
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:14px;
+    box-shadow: inset 0 -10px 30px rgba(0,0,0,0.08);
+  }
+
+  .article-title{
+    margin:0 0 6px 0;
+    font-size:20px;
+    line-height:1.15;
+    color:var(--blue);
+  }
+  .meta{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:10px;
+  }
+  .desc{
+    color:#222;
+    font-size:15px;
+    line-height:1.6;
+  }
+
+  .card-footer{
+    margin-top:14px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .stats{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    color:var(--blue);
+    font-weight:700;
+  }
+  .stat{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    padding:6px 10px;
+    background:rgba(0,61,122,0.06);
+    border-radius:10px;
+  }
+  .interact{
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+  .btn{
+    padding:8px 10px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    font-weight:700;
+  }
+  .btn-like{ background: linear-gradient(90deg,var(--blue), #1f6fbf); color:white;}
+  .btn-comment{ background: #f0f2f5; color:#111;}
+  .btn-share{ background: linear-gradient(90deg,#ff7a5a,#d93b27); color:white;}
+
+  /* SIDEBAR */
+  .sidebar{
+    position:relative;
+    top:0;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .card.side{
+    border-left:6px solid var(--blue);
+  }
+
+  .small-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .small-item{
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+  .small-thumb{
+    width:60px;
+    height:48px;
+    border-radius:8px;
+    background:linear-gradient(90deg,var(--red),var(--blue));
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:13px;
+  }
+
+  /* COMMENTS */
+  .comments{
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px dashed #eef1f6;
+  }
+  .comments h4{
+    margin:0 0 12px 0;
+    font-size:15px;
+    color:var(--muted);
+  }
+  .comment{
+    background:#f7f9fb;
+    padding:10px 12px;
+    border-radius:10px;
+    margin-bottom:8px;
+    font-size:14px;
+    color:#111;
+  }
+  .comment small{
+    display:block;
+    color:#6b6f76;
+    margin-top:6px;
+    font-size:12px;
+  }
+
+  .show-more{
+    display:inline-block;
+    margin-top:8px;
+    padding:8px 10px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    background:transparent;
+    color:var(--blue);
+    font-weight:700;
+  }
+
+  /* responsive */
+  @media (max-width:1000px){
+    .wrap{ grid-template-columns: 1fr; }
+    .searchbar input{ width:140px; }
+    .brand h1{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand">
+      <img src="Gemini_Generated_Image_onrc37onrc37onrc.png" alt="NEWS WORD logo">
+      <div>
+        <h1>NEWS WORD</h1>
+        <div style="font-size:12px; color:rgba(255,255,255,0.9); margin-top:2px;">Berita & Investigasi</div>
+      </div>
+    </div>
+
+    <nav class="navlinks">
+      <a href="#">Home</a>
+      <a href="#">Investigasi</a>
+      <a href="#">Teknologi</a>
+      <a href="#">Nasional</a>
+      <a href="#">Internasional</a>
+      <a href="#">Opini</a>
+    </nav>
+
+    <div class="searchbar">
+      <input id="searchInput" placeholder="Cari berita... (ketik & tekan Enter)">
+      <button onclick="doSearch()">Search</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="mainColumn">
+      <!-- Artikel akan di-render melalui JS -->
+    </section>
+
+    <aside class="sidebar">
+      <div class="card side">
+        <h3 style="margin:0 0 8px 0; color:var(--blue)">Trending: Data & Privasi</h3>
+        <div class="small-list" id="trendingList"></div>
+      </div>
+
+      <div class="card side">
+        <h3 style="margin:0 0 8px 0; color:var(--blue)">Ringkasan Mingguan</h3>
+        <p style="margin:0; color:var(--muted)">Kumpulan laporan singkat dan insight investigasi data bocor yang banyak dibagikan akhir-akhir ini.</p>
+      </div>
+
+      <div class="card side">
+        <h3 style="margin:0 0 8px 0; color:var(--blue)">Ikuti Kami</h3>
+        <p style="margin:0; color:var(--muted)">Dapatkan pembaruan melalui email atau sosial media.</p>
+      </div>
+    </aside>
+  </main>
+
+<script>
+/*
+  Data articles array:
+  - title, date (YYYY-MM-DD), time, thumbText, likes, shares, commentsCount, paragraphs (array)
+*/
+const articles = [
+  {
+    id:1,
+    title:"Data Pelanggan Marketplace Bocor — Ribuan Rekam Terjual ke Perusahaan Pihak Ketiga",
+    date:"2025-11-09",
+    time:"09:12",
+    thumbText:"INVESTIGASI",
+    likes: 31245,
+    shares: 46780,
+    commentsCount: 50,
+    paragraphs:[
+      "Sebuah investigasi menemukan database pengguna dari sebuah marketplace populer di Indonesia yang bocor dan kemudian ditawarkan pada forum-forum tertutup. Data berisi nama lengkap, alamat, nomor telepon, dan riwayat pembelian — informasi yang sangat berharga bagi pihak pemasaran. Akibat kebocoran ini, beberapa perusahaan pemasaran digital di dalam dan luar negeri dilaporkan membeli dataset tersebut untuk kepentingan targeting iklan.",
+      "Sumber yang mengakses sampel data menyatakan bahwa data tidak dienkripsi, sehingga memudahkan pihak ketiga melakukan pemrosesan cepat. Pengguna yang terkena dampak melaporkan panggilan telepon pemasaran intensif dan pesan yang mencurigakan. Pakar keamanan menyatakan kombinasi antara kebocoran internal dan penjualan data merupakan pola yang mengkhawatirkan.",
+      "Regulator lokal kini meminta klarifikasi dari platform marketplace dan memproses audit keamanan. Sementara itu, organisasi konsumen mendesak langkah remediasi: notifikasi kepada pengguna, pemantauan kredit, dan sanksi terhadap pelanggaran keamanan. Kasus ini kembali menyoroti perlunya regulasi perlindungan data yang lebih tegas."
+    ]
+  },
+
+  {
+    id:2,
+    title:"Database Kesehatan Dijual: Rekam Medis Pasien Diperdagangkan ke Perusahaan Asuransi",
+    date:"2025-11-11",
+    time:"14:48",
+    thumbText:"KESEHATAN",
+    likes: 33410,
+    shares: 48923,
+    commentsCount: 50,
+    paragraphs:[
+      "Dokumen internal rumah sakit menyingkap adanya praktik penjualan rekam medis pasien ke beberapa perusahaan asuransi dan agen riset pasar. Data tersebut mencakup diagnosa, obat yang diresepkan, serta catatan pemeriksaan—informasi sensitif yang seharusnya mendapat perlindungan ekstra. Sumber bicara bahwa transaksi terjadi lewat perantara dan tawaran bernilai tinggi dari pembeli luar negeri.",
+      "Eksperimen kecil oleh tim peneliti menunjukkan bahwa dengan data ini, perusahaan asuransi dapat melakukan profiling risiko secara terperinci tanpa persetujuan pasien. Pihak yang dirugikan melaporkan pengalaman menerima penawaran premi yang berubah-ubah setelah informasi mereka tersebar.",
+      "Para advokat privasi menyerukan agar rumah sakit segera memperketat akses data dan menerapkan kebijakan pemusnahan data yang ketat. Pemerintah diminta menetapkan pedoman etika perdagangan data kesehatan supaya hak pasien terlindungi."
+    ]
+  },
+
+  {
+    id:3,
+    title:"Aplikasi Pendidikan Jual Data Siswa — Orang Tua dan Sekolah Berang",
+    date:"2025-11-13",
+    time:"18:05",
+    thumbText:"PENDIDIKAN",
+    likes: 45560,
+    shares: 52310,
+    commentsCount: 50,
+    paragraphs:[
+      "Beberapa aplikasi pembelajaran yang digunakan sekolah dasar hingga menengah dilaporkan menjual metadata siswa ke penyedia layanan analitik. Data termasuk nama, usia, nilai, dan pola belajar yang memungkinkan pembuatan profil perilaku. Orang tua mengungkap rasa kecewa karena persetujuan tidak diperoleh secara jelas atau dipahami.",
+      "Penggunaan data ini pada akhirnya dapat memicu profilisasi pendidikan yang tidak transparan: saran 'kurikulum' atau materi tambahan yang dipersonalisasi berdasarkan data yang dijual. Praktik ini menimbulkan kekhawatiran soal bias algoritmik dan potensi eksploitasi finansial anak-anak oleh pihak komersial.",
+      "Komite pendidikan kini mengadakan pertemuan bersama pengembang aplikasi untuk meminta transparansi dan opsi opt-out bagi orang tua. Penting juga bagi sekolah untuk menilai vendor berdasarkan standar perlindungan data."
+    ]
+  },
+
+  {
+    id:4,
+    title:"Data Lokasi Pengguna Aplikasi Ride-Hailing Dijual ke Perusahaan Analitik",
+    date:"2025-11-15",
+    time:"07:39",
+    thumbText:"TEKNOLOGI",
+    likes: 50120,
+    shares: 60214,
+    commentsCount: 50,
+    paragraphs:[
+      "Jejak lokasi jutaan pengguna sebuah aplikasi ride-hailing tersaring ke dataset anonim namun masih bisa dire-identifikasi melalui pola perjalanan. Dataset ini dilaporkan terbeli oleh beberapa firma analitik untuk keperluan studi mobilitas dan pemasaran. Meskipun diklaim 'di-anonimkan', pakar privasi menegaskan re-identifikasi mungkin terjadi bila dikombinasikan dengan sumber lain.",
+      "Kebocoran semacam ini menimbulkan risiko bagi aktivis, jurnalis, dan masyarakat umum yang memerlukan kerahasiaan lokasi. Selain itu, pola pergerakan juga berharga bagi target iklan dan pihak ketiga yang ingin memetakan perilaku populasi di area tertentu.",
+      "Regulator dan akademisi mendorong penerapan teknik privasi yang lebih kuat seperti differential privacy dan pembatasan akses ketat agar dataset mobilitas tidak disalahgunakan."
+    ]
+  },
+
+  {
+    id:5,
+    title:"Data Rekrutmen Dicuri: CV dan Riwayat Pekerjaan Dijual ke Agensi HR Internasional",
+    date:"2025-11-18",
+    time:"11:22",
+    thumbText:"KARIER",
+    likes: 38675,
+    shares: 48220,
+    commentsCount: 50,
+    paragraphs:[
+      "Portal rekrutmen populer dilaporkan menjadi target kebocoran: CV, alamat email, dan riwayat pekerjaan kandidat bocor dan kini beredar di pasar data global. Beberapa agensi HR internasional disebut membeli dataset tersebut untuk memperkaya database pencarian talenta. Kandidat merasa dilanggar privasinya karena informasi sensitif beredar tanpa persetujuan.",
+      "Dampak langsung termasuk peningkatan email spam, panggilan rekrutmen yang tidak diinginkan, serta kekhawatiran tentang bagaimana data tersebut dapat digunakan untuk menilai calon di luar proses seleksi formal. Perusahaan yang merekrut diminta meningkatkan kebijakan penyimpanan data pelamar.",
+      "Kesadaran kandidat tentang hak atas data diri kembali naik; komunitas profesional mendorong agar portal rekrutmen menerapkan enkripsi dan retention policy yang jelas."
+    ]
+  },
+
+  {
+    id:6,
+    title:"Pasar Gelap Data Identitas Nasional: KTP Digital dan Nomor Telepon Dijual Lintas Negara",
+    date:"2025-11-20",
+    time:"20:55",
+    thumbText:"KEAMANAN",
+    likes: 47205,
+    shares: 69140,
+    commentsCount: 50,
+    paragraphs:[
+      "Sebuah laporan menemukan kumpulan data identitas yang memuat nomor KTP digital, nomor telepon, dan alamat yang dipasarkan di forum internasional. Penjual seringkali menargetkan pembeli lintas negara yang tertarik pada pemalsuan identitas atau penipuan berskala. Akses ke data semacam ini memungkinkan kegiatan penipuan finansial dan penyalahgunaan identitas.",
+      "Beberapa korban melaporkan transaksi tidak sah di akun mereka setelah data pribadi tersebut dijual. Fenomena ini memperlihatkan bahwa perlindungan identitas nasional perlu diimbangi sistem yang dapat memonitor serta menindak penjualan data di pasar gelap.",
+      "Pihak berwenang bekerja sama dengan penyedia layanan telekomunikasi dan perbankan untuk menahan transaksi mencurigakan dan memperketat prosedur verifikasi identitas."
+    ]
+  },
+
+  {
+    id:7,
+    title:"Data Konsumen Telekomunikasi Disalurkan ke Perusahaan Iklan Global",
+    date:"2025-11-22",
+    time:"16:10",
+    thumbText:"INDUSTRI",
+    likes: 32530,
+    shares: 49210,
+    commentsCount: 50,
+    paragraphs:[
+      "Sebuah operator telekomunikasi skala menengah dituduh menyalurkan data pelanggan ke perusahaan iklan global. Data yang dibagikan termasuk kebiasaan berinternet, aplikasi yang sering dipakai, dan demografi. Hal ini memungkinkan iklan yang sangat tertarget namun menimbulkan kekhawatiran terkait konsentrasinya informasi dalam tangan beberapa perusahaan besar.",
+      "Meski operator mengklaim data dianonimkan, laporan menunjukkan bahwa kombinasi atribut demografis dapat mengarah pada identifikasi. Konsumen merasakan invasi privasi ketika iklan yang sangat personal muncul seakan 'mendengar' percakapan atau kegiatan mereka.",
+      "Seruan transparansi naik: pelanggan menuntut opsi jelas untuk menolak berbagi data dan auditing independen atas praktik monetisasi data."
+    ]
+  },
+
+  {
+    id:8,
+    title:"Data Transaksi Elektronik Kampus Dijual — Mahasiswa Kena Dampak Bantuan & Promo",
+    date:"2025-11-25",
+    time:"08:44",
+    thumbText:"KAMPUS",
+    likes: 51230,
+    shares: 75310,
+    commentsCount: 50,
+    paragraphs:[
+      "Sistem pembayaran kampus yang terhubung ke kantin, perpustakaan, dan layanan kampus ditemukan bocor — catatan transaksi mahasiswa kini diperdagangkan. Dampaknya beragam: dari munculnya penawaran promo mencurigakan hingga gangguan pada bantuan finansial berbasis data yang dikelola kampus.",
+      "Mahasiswa melaporkan panggilan dan tawaran beasiswa atau program yang tampak tidak resmi. Sumber dalam menunjukkan adanya kelompok perantara yang mengumpulkan data dari beberapa institusi dan menjualnya kepada pihak komersial.",
+      "Untuk merespons, beberapa universitas meningkatkan enkripsi data dan melakukan audit atas vendor sistem pembayaran. Pemangku kepentingan menuntut standarisasi perlindungan data di level perguruan tinggi."
+    ]
+  },
+
+  {
+    id:9,
+    title:"Platform Media Sosial Kecil Menjual Metadata Pengguna untuk Monetisasi",
+    date:"2025-11-27",
+    time:"22:17",
+    thumbText:"SOSMED",
+    likes: 34650,
+    shares: 50105,
+    commentsCount: 50,
+    paragraphs:[
+      "Beberapa platform media sosial skala kecil didapati menjual metadata pengguna — termasuk daftar teman, waktu akses, dan preferensi konten — ke broker data. Platform beralasan monetisasi diperlukan untuk bertahan, tetapi praktik tanpa persetujuan jelas memicu protes publik.",
+      "Metadata tersebut digunakan perusahaan-perusahaan untuk strategi pemasaran hingga pengembangan produk, namun pengguna merasa hak privasinya dikhianati. Diskusi muncul tentang model bisnis alternatif yang lebih etis seperti langganan atau freemium tanpa perdagangan data pribadi.",
+      "Advokat digital menyarankan pendekatan berbasis consent yang eksplisit dan opsi premium tanpa tracking agar pengguna memiliki kontrol lebih atas data pribadi mereka."
+    ]
+  },
+
+  {
+    id:10,
+    title:"Skema Penjualan Data Warga untuk Penargetan Pilkada — Kekhawatiran Politik dan Privasi",
+    date:"2025-11-30",
+    time:"13:03",
+    thumbText:"POLITIK",
+    likes: 43095,
+    shares: 59220,
+    commentsCount: 50,
+    paragraphs:[
+      "Terdapat indikasi bahwa sejumlah dataset warga dijual ke pihak yang berkepentingan secara politik untuk melakukan penargetan pemilih. Data yang akurat dan detail memungkinkan kampanye mikro-targeting berdasarkan preferensi dan riwayat layanan publik.",
+      "Penggunaan data semacam ini dapat merusak integritas proses demokrasi apabila digunakan tanpa transparansi atau untuk manipulasi informasi. Pengamat politik memperingatkan bahwa batas antara pemasaran politik dan manipulasi opini menjadi tipis.",
+      "Rekomendasi muncul untuk memperjelas aturan kampanye digital, audit penggunaan data oleh pihak politik, serta sanksi jika ditemukan pembelian dataset warga untuk tujuan kampanye."
+    ]
+  }
+];
+
+// Generate some trending items (top 5 by likes)
+function getTrending(){
+  const sorted = [...articles].sort((a,b)=>b.likes-a.likes).slice(0,5);
+  return sorted.map(a=>({title:a.title, small:a.thumbText, date:a.date, likes:a.likes}));
+}
+
+// Utility: format date display
+function formatDate(d,t){
+  // Expecting YYYY-MM-DD and time HH:MM
+  const parts = d.split("-");
+  const dt = new Date(parts[0], parts[1]-1, parts[2], ...t.split(":"));
+  return dt.toLocaleString('id-ID', { dateStyle:'medium', timeStyle:'short' });
+}
+
+// Render trending
+const trendingListEl = document.getElementById('trendingList');
+getTrending().forEach(item=>{
+  const el = document.createElement('div');
+  el.className = 'small-item';
+  el.innerHTML = `
+    <div class="small-thumb">${item.small}</div>
+    <div style="flex:1">
+      <div style="font-weight:700; color:#0b2b52; font-size:14px;">${item.title}</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:6px;">${formatDate(item.date,'00:00')} • ${item.likes.toLocaleString()} likes</div>
+    </div>
+  `;
+  trendingListEl.appendChild(el);
+});
+
+// COMMENT TEMPLATES
+const commentTemplates = [
+  "Ini mengerikan — data saya juga ada di sini, apa yang harus dilakukan?",
+  "Sebagai mahasiswa, ini bikin khawatir soal keamanan data kampus.",
+  "Perlu tindakan hukum dan sanksi berat agar jera.",
+  "Kebocoran seperti ini sering terjadi, regulator harus turun tangan.",
+  "Saya mulai curiga saat menerima banyak panggilan promosi.",
+  "Bukankah ada aturan untuk melindungi data kesehatan/pendidikan?",
+  "Pihak institusi seharusnya transparan ketika kejadian seperti ini.",
+  "Saya berharap ada kompensasi dan monitoring untuk korban.",
+  "Perusahaan harus bertanggung jawab dan memperbaiki sistemnya.",
+  "Saya jadi ragu pakai layanan online tanpa garansi privasi."
+];
+
+// Generate comments specific to article (50 comments)
+function generateComments(article){
+  const out = [];
+  for(let i=1;i<=article.commentsCount;i++){
+    const template = commentTemplates[(i-1) % commentTemplates.length];
+    const variant = template.replace(/kampus|kesehatan|marketplace|portal/gi, match=>{
+      // replace generic words with article-specific context words for relevance
+      if(article.thumbText === 'KAMPUS') return 'kampus';
+      if(article.thumbText === 'KESEHATAN') return 'kesehatan';
+      if(article.thumbText === 'PENDIDIKAN') return 'aplikasi pendidikan';
+      if(article.thumbText === 'INVESTIGASI') return 'marketplace';
+      if(article.thumbText === 'TEKNOLOGI') return 'aplikasi ride-hailing';
+      if(article.thumbText === 'KARIER') return 'portal rekrutmen';
+      if(article.thumbText === 'KEAMANAN') return 'identitas nasional';
+      if(article.thumbText === 'INDUSTRI') return 'operator telekomunikasi';
+      if(article.thumbText === 'SOSMED') return 'platform';
+      if(article.thumbText === 'POLITIK') return 'pilkada';
+      return match;
+    });
+    // add small time offset for comment timestamp
+    const minutes = (i*3)%60;
+    const hours = (8 + (i%10))%24;
+    const timestamp = `${article.date} ${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}`;
+    out.push({text: variant + ` (Komentar #${i})`, time: timestamp});
+  }
+  return out;
+}
+
+// Render articles to mainColumn
+const main = document.getElementById('mainColumn');
+
+articles.forEach(article=>{
+  const a = document.createElement('article');
+  a.className = 'card';
+  a.id = `article-${article.id}`;
+
+  // thumbnail placeholder uses thumbText
+  a.innerHTML = `
+    <div class="article-head">
+      <div class="article-thumb">${article.thumbText}</div>
+      <div style="flex:1">
+        <h2 class="article-title">${article.title}</h2>
+        <div class="meta">${formatDate(article.date, article.time)} • ${article.thumbText} • Laporan Khusus</div>
+        <div class="desc">
+          <p>${article.paragraphs[0]}</p>
+          <p>${article.paragraphs[1]}</p>
+          <p>${article.paragraphs[2]}</p>
+        </div>
+      </div>
+    </div>
+
+    <img src="foata:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='400'><rect width='100%' height='100%' fill='#e9eef6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='#92a6d1' font-size='28'>Foto artikel (placeholder) — akan diganti</text></svg>`)}" alt="thumb" style="width:100%; border-radius:10px; margin-top:12px;">
+
+    <div class="card-footer">
+      <div class="stats">
+        <div class="stat">❤️ ${article.likes.toLocaleString()} Likes</div>
+        <div class="stat">🔁 ${article.shares.toLocaleString()} Shares</div>
+        <div class="stat">💬 ${article.commentsCount} Komentar</div>
+      </div>
+      <div class="interact">
+        <button class="btn btn-like" onclick="incLike(${article.id}, this)">Like</button>
+        <button class="btn btn-comment" onclick="focusComment(${article.id})">Comment</button>
+        <button class="btn btn-share" onclick="shareArticle(${article.id})">Share</button>
+      </div>
+    </div>
+
+    <div class="comments" id="comments-${article.id}">
+      <h4>Komentar (${article.commentsCount})</h4>
+      <div class="comment-list" id="comment-list-${article.id}"></div>
+      <button class="show-more" id="show-more-${article.id}" onclick="toggleComments(${article.id})">Tampilkan semua komentar</button>
+    </div>
+  `;
+
+  main.appendChild(a);
+
+  // populate initial (first 6) comments
+  const comments = generateComments(article);
+  const listEl = a.querySelector(`#comment-list-${article.id}`);
+  comments.slice(0,6).forEach(c=>{
+    const div = document.createElement('div');
+    div.className = 'comment';
+    div.innerHTML = `<div>${c.text}</div><small>${formatDate(c.time.split(' ')[0], c.time.split(' ')[1])}</small>`;
+    listEl.appendChild(div);
+  });
+
+  // Save generated comments to DOM dataset for later expand
+  listEl.dataset.all = JSON.stringify(comments);
+});
+
+// interaction functions
+function incLike(id, btn){
+  const art = articles.find(a=>a.id===id);
+  art.likes += 1;
+  const statEl = document.querySelector(`#article-${id} .stats .stat`);
+  // update visible likes (first stat)
+  const stats = document.querySelectorAll(`#article-${id} .stats .stat`);
+  if(stats[0]) stats[0].innerText = `❤️ ${art.likes.toLocaleString()} Likes`;
+  btn.innerText = 'Liked';
+  btn.disabled = true;
+  btn.style.opacity = 0.9;
+}
+
+function focusComment(id){
+  const el = document.getElementById(`comment-list-${id}`);
+  if(el){
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+function shareArticle(id){
+  const art = articles.find(a=>a.id===id);
+  art.shares += Math.floor(Math.random()*10)+1;
+  const stats = document.querySelectorAll(`#article-${id} .stats .stat`);
+  if(stats[1]) stats[1].innerText = `🔁 ${art.shares.toLocaleString()} Shares`;
+  alert('Terima kasih! Link artikel telah disalin (simulasi).');
+}
+
+function toggleComments(id){
+  const listEl = document.getElementById(`comment-list-${id}`);
+  const btn = document.getElementById(`show-more-${id}`);
+  const all = JSON.parse(listEl.dataset.all || '[]');
+  if(btn.dataset.showing === 'true'){
+    // collapse to first 6
+    listEl.innerHTML = '';
+    all.slice(0,6).forEach(c=>{
+      const div = document.createElement('div');
+      div.className = 'comment';
+      div.innerHTML = `<div>${c.text}</div><small>${formatDate(c.time.split(' ')[0], c.time.split(' ')[1])}</small>`;
+      listEl.appendChild(div);
+    });
+    btn.innerText = 'Tampilkan semua komentar';
+    btn.dataset.showing = 'false';
+  } else {
+    // show all
+    listEl.innerHTML = '';
+    all.forEach(c=>{
+      const div = document.createElement('div');
+      div.className = 'comment';
+      div.innerHTML = `<div>${c.text}</div><small>${formatDate(c.time.split(' ')[0], c.time.split(' ')[1])}</small>`;
+      listEl.appendChild(div);
+    });
+    btn.innerText = 'Sembunyikan komentar';
+    btn.dataset.showing = 'true';
+  }
+}
+
+// SEARCH
+function doSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(!q){ alert('Masukkan kata kunci untuk mencari'); return; }
+  // simple search: match title or paragraphs
+  const results = articles.filter(a=>{
+    const hay = (a.title + ' ' + a.paragraphs.join(' ')).toLowerCase();
+    return hay.includes(q);
+  });
+  if(results.length === 0){
+    alert('Tidak ditemukan artikel untuk kata kunci: ' + q);
+    return;
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+  // highlight first result
+  const first = document.getElementById(`article-${results[0].id}`);
+  if(first) first.scrollIntoView({behavior:'smooth', block:'start'});
+  // optionally, you can filter view — for simplicity we just navigate to first match
+}
+
+// Accessibility: allow enter to trigger search
+document.getElementById('searchInput').addEventListener('keypress', function(e){
+  if(e.key === 'Enter') doSearch();
+});
+
+</script>
+
+</body>
+</html>
